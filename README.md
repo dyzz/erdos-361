@@ -2,9 +2,9 @@
 
 **An asymptotic formula for sets avoiding a prescribed subset sum**
 
-Zhong Zhuang · Shisheng Li · Haijiao Cai · Xicheng Yang
+Team Erdos 361
 
-[The statement](E361/Erdos361Final/Statement.lean) · [The proof](CoreJia/Erdos361Unconditional.lean) · [Independent challenge](Challenge.lean) · [Verification workflow](.github/workflows/palomar.yml)
+[The statement](E361/Erdos361/Model/Final/Statement.lean) · [The proof](CoreJia/Erdos361Unconditional.lean) · [Independent challenge](Challenge.lean) · [Verification workflow](.github/workflows/palomar.yml)
 
 ## The result
 
@@ -39,38 +39,38 @@ Define the main term $\Gamma_n(c)$ by the following three rules.
 
 The main term can vary with $n$. The limit concerns the difference of two sequences. The theorem gives no exact finite formula or uniform error bound in $c$.
 
+## Scope and sources
+
+[Problem 361](https://www.erdosproblems.com/361) asks about the largest set of positive integers up to a cutoff whose subset sums omit a given integer. The cutoff in the statement above is the integer part of a fixed positive multiple of the target. In Lean the family is a finite set, and each subset is chosen from its powerset. Thus an integer can be used at most once. The repeated-sum model in the intermediate argument is a separate relaxation.
+
+The asymptotic formula is Theorem 1.1, first assertion, of the team's working manuscript *An asymptotic formula for sets avoiding a prescribed subset sum*. The project also uses the working proof notes identified as `E361_Unified`. The present record covers the displayed limit. Other assertions of the manuscript, including the uniform lower bound and periodicity results, are outside the comparison. The proof studies the full sequence of positive integer targets, including those divisible by every small prime. It gives a main term depending on divisibility, so one cannot replace it by a constant independent of the target.
+
 ## Reading the proof
 
-The entry point is [`Erdos361Unconditional`](CoreJia/Erdos361Unconditional.lean).
+The solution module [Erdos361Unconditional](CoreJia/Erdos361Unconditional.lean) imports [the main theorem](CoreJia/Erdos361/Main.lean) and a separate consequence for layered families.
 
 ```lean
 theorem Erdos361.Final.erdos361_unconditional : Erdos361.Final.Erdos361Asymptotic :=
-  Shortcut.WIN.erdos361_window
+  Erdos361.Paper.erdos361_paper
 ```
 
-| Mathematical object | Lean declaration |
+| Source | Mathematical role |
 | --- | --- |
-| Extremal cardinality and its normalization | `subsetSumAvoidanceNumber`, `fNorm` |
-| Least positive nondivisor | `snd` |
-| Residue staircase | `stair` |
-| Interval envelope | `Erdos361.W0Contract.envelope` |
-| Lower-half maximum | `mPrime` |
-| Reflected main term | `finalMainTerm` |
+| [Statement](E361/Erdos361/Model/Final/Statement.lean) | The finite maximum, its normalization, the staircases and the piecewise main term |
+| [Interval envelope](E361/Erdos361/W0/Contract.lean) | The union of intervals, its truncated measure and the supremum. Index zero in Lean corresponds to one in the formula. |
+| [Discrete bridge](E361/Erdos361/Model/DiscreteBridge.lean) | Pass from the discrete repeated-sum problem to an extremal problem on a finite group |
+| [Assembly](CoreJia/Erdos361/Paper/Assembly.lean) | Induct on group order by taking quotients with a prime-order kernel |
+| [Counts](CoreJia/Erdos361/Paper/Counts.lean) | Verify the upper and lower window inequalities |
+| [Common estimate](CoreJia/Erdos361/Paper/LargeMidBase.lean) | Bound two initial sums of layer masses in the middle window |
+| [Main proof](CoreJia/Erdos361/Paper/Main.lean) | Supply the scalar, prime-kernel and discrete inputs to the assembly |
 
-The interval family in [W0](E361/W0Lean/Foundations.lean) uses an index starting at zero, so its `gamma k` corresponds to index $k+1$ above.
+The [dense estimate](CoreJia/Erdos361/Paper/LargeMidDense.lean) uses three affine lower bounds for the normalized budget. In the [sparse estimate](CoreJia/Erdos361/Paper/LargeMidSparseLate.lean) two constant bounds cover the intervals from 5 to 6 and from 6 to 7. Both proofs apply convexity in each coordinate before checking the endpoints.
 
-| Source | Role |
-| --- | --- |
-| [E361/Erdos361Final](E361/Erdos361Final/) | Finite problem, models, reductions and assembly |
-| [E361/W0Lean](E361/W0Lean/Closed.lean) | Interval estimates and the W0 theorem |
-| [CoreJia assembly](CoreJia/Shortcut/W8ASM/Assembly.lean) | Combines the small-cutoff, zero-mass, upper-window and lower-window arguments |
-| [Small indices](CoreJia/Shortcut/W8T/R8General/Main.lean) | Finite cyclic inequalities for the lower windows |
-| [Three/Sound](CoreJia/Shortcut/W8T/R8General/Three/Sound.lean) | Converts missing positions and pairs with different reflection centers into a bound for a whole branch |
-| [Window assembly](CoreJia/Shortcut/WIN/Close.lean) | Combines the layered inequality with the remaining estimates |
+The [product argument](CoreJia/Erdos361/Paper/Product.lean) deduces the original layered bound from the [finite abelian extremal theorem](CoreJia/Erdos361/Paper/Abelian.lean). Ordinary capacity on a product is the maximum of the two capacities. A subgroup omitting the target pair must omit one of the two coordinate summands. The proof pulls it back to that factor and treats prime divisibility coordinatewise. This consequence does not enter the proof of the displayed limit.
 
 ## Build and check
 
-The project pins Lean `v4.36.0` and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. From the root of a checkout with Elan installed, run
+The project pins Lean `v4.36.0` and Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. With Elan installed, run
 
 ```sh
 lake exe cache get
@@ -78,20 +78,12 @@ lake build Erdos361Unconditional
 lake comparator --config comparator.json
 ```
 
-The Comparator command requires a supported Linux sandbox with bubblewrap. The [Palomar workflow](.github/workflows/palomar.yml) can be dispatched from GitHub Actions to run the full mechanical preflight for the selected commit.
+Comparator requires a supported Linux environment with bubblewrap. The [mechanical workflow](.github/workflows/palomar.yml) uses the pinned Palomar pipeline.
 
-[Comparator](comparator.json) compares two declarations. The first is the asymptotic theorem. The second, `Erdos361.Final.exists_nondivisor`, says every positive integer has a positive nondivisor. It justifies taking the least one in the definition of $q(n)$.
+[Challenge.lean](Challenge.lean) gives an independent statement. It contains one intentional placeholder for the proof. The [134 solution modules](MANIFEST.tsv) do not import it. [Comparator](comparator.json) checks the main theorem and `Erdos361.Final.exists_nondivisor`, the auxiliary existence statement used to define the least positive nondivisor. Only `propext`, `Classical.choice` and `Quot.sound` are permitted.
 
-[Challenge.lean](Challenge.lean) states the target independently of the solution. Its one intentional `sorry` marks the theorem to be supplied. The 872 solution modules in [MANIFEST.tsv](MANIFEST.tsv) are separate from the challenge. The solution imports no challenge module.
+## Provenance and license
 
-The solution checks the axiom dependencies of both the main theorem and `Shortcut.W8ASM.original`. The allowed set is `propext`, `Classical.choice` and `Quot.sound`. The module replay and dependency audit for this source snapshot passed with these three axioms. The proof uses neither `sorryAx` nor auxiliary axioms from `native_decide`. Registry verification and editorial review are separate stages.
+Team Erdos 361 is the collective byline of the human contributors. This revision adapts the team's paper-based Lean proof and supersedes the earlier certificate-based implementation in this repository. [formalization.yaml](formalization.yaml) records source identifiers, automation and review scope. Verification requires no external search code.
 
-## Provenance
-
-This development formalizes the manuscript *避开指定值的子集和的一个渐近公式 — Erdős 问题 #361 的解答* by the four authors above. It builds on the Lean archive identified as `bf5109caa` in [formalization.yaml](formalization.yaml). The revision reorganizes the proof and replaces native checks with kernel-checked certificates. It includes new support bounds and matching arguments for small indices.
-
-The maintainer directed the revision using Codex and GPT-6. Python and SciPy assisted the search for certificates. Lean checks the resulting witnesses and their coverage. Rebuilding the proof requires no external solver. A complete independent comparison of this revision with the manuscript remains open.
-
-## License
-
-[Apache License 2.0](LICENSE). The Kneser and stabilizer files in [W0Lean/Vendor](E361/W0Lean/Vendor/) retain their original copyright notices.
+[Apache License 2.0](LICENSE). The [vendored files](E361/Erdos361/W0/Vendor/) retain their original notices.
