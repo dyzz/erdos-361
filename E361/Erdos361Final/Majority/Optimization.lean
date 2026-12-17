@@ -1,0 +1,30 @@
+module
+public import Erdos361Final.Majority.Prefix
+
+@[expose] public section
+
+
+set_option linter.unusedSectionVars false
+noncomputable section
+open Set MeasureTheory
+open scoped Classical
+namespace Erdos361.Final.Majority
+open Erdos361.W0Contract Erdos361.W0Foundations
+variable {Q : Type*} [Fintype Q] [AddCommGroup Q]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+end Erdos361.Final.Majority

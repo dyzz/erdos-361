@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Erdos361Unconditional",
+  "theorem_names": [
+    "Erdos361.Final.erdos361_unconditional",
+    "Erdos361.Final.exists_nondivisor"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "definition_names": []
+}

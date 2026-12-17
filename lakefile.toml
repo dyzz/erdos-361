@@ -1,0 +1,24 @@
+name = "erdos361"
+version = "1.0.0"
+defaultTargets = ["CoreJia"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# Our development (the reduction of Erdős #361 to the CoreJia statement and its assembly).
+[[lean_lib]]
+name = "E361"
+srcDir = "E361"
+globs = ["A5Equality.+", "A5H.+", "A5LayerBudget", "A5Low.+", "A5Payment.+", "AnchorPropagation", "BearingGap.+", "C9Long.+", "CRAssembly", "CRPrefix", "CRPrimeFibre", "CheckAxioms", "CoreJia.CapacityInterfaces", "CoreJia.CircleCapacity", "CoreJia.CircleGrid", "CoreJia.CircleKneser", "CoreJia.Contract", "CoreJia.GeneralEndpointLift", "CoreJia.GradeLift", "CoreJia.HalfActualBridge", "CoreJia.HalfCarrier", "CoreJia.HalfCircleSaturation", "CoreJia.HalfCosetReflection", "CoreJia.HalfDeficit", "CoreJia.HalfDoubleGate", "CoreJia.HalfEndpointLift", "CoreJia.HalfEndpointSums", "CoreJia.HalfFourWord", "CoreJia.HalfGap", "CoreJia.HalfPeriod", "CoreJia.HalfRealSeeds", "CoreJia.HalfRescale", "CoreJia.HalfStabilizerQuotient", "CoreJia.Mass", "CoreJia.MixedCosetGrowth", "CoreJia.MixedEndpointLift", "CoreJia.MixedPeriod", "CoreJia.MultiKneser", "CoreJia.MultiSourceAlgebra", "CoreJia.MultiSourceGrowth", "CoreJia.RealFiniteGrowth", "CoreJia.RealReflection", "CoreJia.RootDebt", "CoreJia.ScalarCandidates", "CriticalWindow.+", "EarlyTargetAnchors", "EarlyTargetProfile", "EarlyTargetWindow", "Erdos361Entry.+", "Erdos361Final.+", "Erdos361Unified.+", "LocalPayment.+", "OrdinaryPrice", "OwnA5CriticalResidual", "OwnCyclicCriticalReduction", "OwnG1PositiveResidual", "OwnG1Residual", "OwnSafeQuotientV2", "PPRClockPacking", "PrefixGeometry", "QualifiedMinimumEnvelope", "Skeleton", "SubgroupUpper", "UnitPrimeAssembly", "UnitST", "UnitSTBuffer", "UnitSTCompression", "UnitSTDigits", "UnitSTFibres", "UnitSTKneser", "UnitSTOrder", "V4OrdinaryCompatibility", "W0Lean.AllCorners", "W0Lean.AnchorProjection", "W0Lean.CarrierAlgebra", "W0Lean.CentralFilling", "W0Lean.CertificateChecker", "W0Lean.CertificateGroups.+", "W0Lean.CertificateProfile", "W0Lean.CertifiedCorners.+", "W0Lean.CircleGrid", "W0Lean.CircleProjection", "W0Lean.Closed", "W0Lean.Closure", "W0Lean.CompactKneser", "W0Lean.Completion", "W0Lean.Contract", "W0Lean.CornerReduction", "W0Lean.Corners", "W0Lean.EnvelopeLower", "W0Lean.ExtendedWindow", "W0Lean.FiniteKneser", "W0Lean.Foundations", "W0Lean.IntegralBarrier", "W0Lean.MeasuredFibers", "W0Lean.Model", "W0Lean.PeriodKneser", "W0Lean.Propagation", "W0Lean.QuadraticGrowth", "W0Lean.QuotientModel", "W0Lean.ReflectionMass", "W0Lean.RootOrbit", "W0Lean.RootWindows", "W0Lean.SingleBand", "W0Lean.SmallCutoff", "W0Lean.SmallMinimum", "W0Lean.SmallRange", "W0Lean.TerminalMass", "W0Lean.TimeDirection", "W0Lean.Vendor.+", "W0Lean.WindowEstimates", "W0Lean.WindowIntegral", "W0Lean.WindowSum", "ZeroFibre.+"]
+
+# CoreJia: the proof of the CoreJia statement; `Erdos361Unconditional` combines the two.
+[[lean_lib]]
+name = "CoreJia"
+srcDir = "CoreJia"
+leanOptions = { pp.unicode.fun = true, relaxedAutoImplicit = false, maxSynthPendingDepth = 3 }
+globs = ["Shortcut.+", "CJNativeAxioms", "CoreJia.ActualConductor", "CoreJia.Basic", "CoreJia.DenseBirthPrice", "CoreJia.DenseConductor", "CoreJia.DenseFixedLow", "CoreJia.DenseWordBudget", "CoreJia.FinitePrefix", "CoreJia.HalfSupport", "CoreJia.LayerWords", "CoreJia.MixedGrowth", "CoreJia.Physical", "CoreJia.PrefixPrice", "CoreJia.SmallHoleBudget", "CoreJia.TopClock", "CoreJia.TriangleBounds", "CoreJiaR7Bridge", "CoreJiaR7BridgeCyc", "CoreJiaR7DenseRows", "CoreJiaR7Sparse", "Erdos361Unconditional", "G2WindowPropagation", "IndexThreePayment", "Leanify.+", "OrdinaryThird", "ProFocusContract", "RootLayerPayment", "RootSelectorAudit", "RootTargetCarrier", "RootTargetClosed", "RootTargetCompletion", "RootTargetExtendedWindow", "RootTargetGeometry", "RootTargetProfile", "RootTargetQuotient", "RootTargetReflection", "RootTargetSingleBand", "RootTargetSmallMinimum", "RootTargetTimeDirection", "RootTargetTruncation", "RootTargetWindowEstimates", "RootTargetWindows", "UniformThirdCap"]
+
+[[lean_lib]]
+name = "Challenge"

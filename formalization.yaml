@@ -1,0 +1,77 @@
+version: "v0.4"
+project:
+  name: "Erdős Problem 361 — asymptotics for sets avoiding a prescribed subset sum"
+  description: >-
+    For each fixed positive real c, consider subsets of the integers from 1
+    to floor(c n) in which no subset has sum n. The maximum cardinality
+    divided by n differs by o(1) from an explicit function of c and the
+    divisibility of n. The error tends to zero as n tends to infinity.
+  authors: ["Zhong Zhuang", "Shisheng Li", "Haijiao Cai", "Xicheng Yang"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["dyzz"]
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11B75", "11B13"]
+sources:
+  - title: "避开指定值的子集和的一个渐近公式 — Erdős 问题 #361 的解答"
+    authors: ["Zhong Zhuang", "Shisheng Li", "Haijiao Cai", "Xicheng Yang"]
+    id: "Erdős 361, Zhuang–Li–Cai–Yang, manuscript supplied by the project"
+    type: "manuscript"
+    relationship: "formalizes"
+    license: "unknown"
+    author_endorsement: "other"
+    note: "Authorship from the manuscript title page. No endorsement of this optimization revision is asserted."
+  - title: "Erdős Problem #361"
+    authors: []
+    contributors:
+      - name: "Paul Erdős"
+        role: "problem proposer"
+    id: "https://www.erdosproblems.com/361"
+    type: "problem statement"
+    relationship: "background"
+    license: "unknown"
+    author_endorsement: "n/a"
+related_formalizations:
+  - id: "urn:sha256:48b7277ee01414e7582d47a5da261ef863e9907de91348cf40b1a6c7e605644c"
+    relationship: "builds-on"
+    note: "The supplied erdos361-lean archive identifies revision bf5109caa and credits the four project authors. This revision reworks certificates and removes dependencies on native decision axioms."
+status:
+  scope: >-
+    The target is the asymptotic formula for each fixed c > 0.
+    No uniform rate in c or exact finite-n formula is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "Codex"
+      tool_setup: "Lean 4.36.0, Mathlib, Python, SciPy linear programming and exact integer certificate verification"
+      cost:
+        wall_time: "Not tracked for the entire development"
+        spend_usd: "not tracked"
+        hardware: "Apple Silicon and x86-64 Linux"
+      prompting_notes: "Preserve the unconditional statement, remove native decision axioms and share linear proofs across supports."
+  spend_usd: "not tracked"
+  notes: "Human-directed agent work on an existing Lean development. The optimization stage used programmatic generation, formal proof edits and kernel replay. Prior automation was not independently reconstructed."
+fidelity:
+  divergences: "The proof organization and finite certificates have changed. The main mathematical statement is intended to be unchanged. A complete independent paper-to-Lean audit is outstanding."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "A module replay and root axiom audit were performed before submission. No independent human review of this revision is claimed."
+alignment:
+  namespace: "Erdos361.Final"
+  statements:
+    - source: "Main asymptotic formula"
+      lean: "Erdos361.Final.erdos361_unconditional"
+      module: "Erdos361Unconditional"
+      status: "proved"
+      note: "The main term includes both the divisibility dependence and the reflection above one half."
+    - source: "Existence of a positive nondivisor"
+      lean: "Erdos361.Final.exists_nondivisor"
+      module: "Erdos361Final.Statement"
+      status: "proved"
+      note: "Auxiliary fact used to define the least positive nondivisor of n."
+acknowledgements: "The original formalization authors, Lean and Mathlib contributors, and Mantas Bakšys and Yaël Dillies for the vendored material."
