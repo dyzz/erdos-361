@@ -2,7 +2,7 @@
 
 **An asymptotic formula for sets avoiding a prescribed subset sum**
 
-Team Erdos 361
+Zhong Zhuang, Shisheng Li, Haijiao Cai, Xicheng Yang
 
 [The statement](E361/Erdos361/Model/Final/Statement.lean) · [The proof](CoreJia/Erdos361Unconditional.lean) · [Independent challenge](Challenge.lean) · [Verification workflow](.github/workflows/palomar.yml)
 
@@ -84,6 +84,6 @@ Comparator requires a supported Linux environment with bubblewrap. The [mechanic
 
 ## Provenance and license
 
-Team Erdos 361 is the collective byline of the human contributors. This revision adapts the team's paper-based Lean proof and supersedes the earlier certificate-based implementation in this repository. [formalization.yaml](formalization.yaml) records source identifiers, automation and review scope. Verification requires no external search code.
+The formalization covers the first assertion of Theorem 1.1 in *An asymptotic formula for subset sums avoiding a prescribed value, with an extremal theorem on finite abelian groups*. This revision adapts the team's paper-based Lean proof and supersedes the earlier certificate-based implementation in this repository. [formalization.yaml](formalization.yaml) records source identifiers, automation and review scope. Verification requires no external search code.
 
 [Apache License 2.0](LICENSE). The [vendored files](E361/Erdos361/W0/Vendor/) retain their original notices.

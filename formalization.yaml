@@ -6,19 +6,20 @@ project:
     to floor(c n) in which no subset has sum n. The maximum cardinality
     divided by n differs by o(1) from an explicit function of c and the
     divisibility of n. The error tends to zero as n tends to infinity.
-  authors: ["Team Erdos 361"]
+  authors: ["Zhong Zhuang", "Shisheng Li", "Haijiao Cai", "Xicheng Yang"]
   license: "Apache-2.0"
   responsible_maintainers: ["Team Erdos 361"]
 classification:
   arxiv: ["math.NT", "math.CO"]
   msc2020: ["11B75", "11B13"]
 sources:
-  - title: "An asymptotic formula for sets avoiding a prescribed subset sum"
+  - title: "An asymptotic formula for subset sums avoiding a prescribed value, with an extremal theorem on finite abelian groups"
+    authors: ["Zhong Zhuang", "Shisheng Li", "Haijiao Cai", "Xicheng Yang"]
     id: "E361_Unified, team working manuscript, 2026-12-17"
     type: "manuscript"
     location: "Theorem 1.1, first assertion"
     relationship: "formalizes"
-    note: "Cited by title and project identifier. The collective project byline refers to the formalization. No separate endorsement is claimed."
+    note: "Manuscript dated 17 December 2026."
   - title: "Erdős Problem 361"
     id: "https://www.erdosproblems.com/361"
     type: "problem statement"
@@ -49,7 +50,7 @@ automation:
         hardware: "Apple Silicon and x86-64 Linux"
       prompting_notes: "Preserve the statement and standard axioms, simplify the middle-window bounds and prove a product formula for ordinary capacity."
   spend_usd: "not tracked"
-  notes: "Team Erdos 361 is a collective byline for the human authors and maintainers. Human-directed agent work included proof editing, module conversion and kernel replay. The complete automation history of earlier collaborative work was not reconstructed."
+  notes: "Human-directed agent work included proof editing, module conversion and kernel replay. The complete automation history of earlier collaborative work was not reconstructed."
 fidelity:
   divergences: "This submission selects the asymptotic assertion. The uniform lower bound and corollaries are omitted. The organization and some middle-window estimates differ from the manuscript. The product argument is a separate consequence."
 review:
