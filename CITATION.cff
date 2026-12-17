@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: Please cite this software if you use the Lean formalization.
+type: software
+title: 'Erdős Problem #361 in Lean 4: Asymptotics for Sets Avoiding a Prescribed Subset Sum'
+version: 1.0.0
+keywords:
+- Erdős problem 361
+- additive combinatorics
+- subset sums
+- formal verification
+- Lean 4
+- Mathlib
+authors:
+- given-names: Zhong
+  family-names: Zhuang
+- given-names: Shisheng
+  family-names: Li
+- given-names: Haijiao
+  family-names: Cai
+- given-names: Xicheng
+  family-names: Yang
+abstract: For each fixed real c > 0, consider subsets of the integers from 1 to floor(c n) in
+  which no subset sums to n. This Lean 4 formalization proves an explicit asymptotic formula
+  for the maximum cardinality divided by n, with an error tending to zero as n tends to infinity.
+  The main term depends on c and the divisibility of n. The proof covers the first assertion
+  of Theorem 1.1 in the authors’ manuscript. It gives neither a uniform error rate in c nor
+  an exact finite-n formula.
+license: Apache-2.0
+repository-code: https://github.com/dyzz/erdos-361

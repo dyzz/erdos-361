@@ -1,0 +1,31 @@
+{
+  "title": "Erdős Problem #361 in Lean 4: Asymptotics for Sets Avoiding a Prescribed Subset Sum",
+  "version": "1.0.0",
+  "keywords": [
+    "Erdős problem 361",
+    "additive combinatorics",
+    "subset sums",
+    "formal verification",
+    "Lean 4",
+    "Mathlib"
+  ],
+  "creators": [
+    {
+      "name": "Zhuang, Zhong"
+    },
+    {
+      "name": "Li, Shisheng"
+    },
+    {
+      "name": "Cai, Haijiao"
+    },
+    {
+      "name": "Yang, Xicheng"
+    }
+  ],
+  "description": "<p>For each fixed real c &gt; 0, consider subsets of the integers from 1 to floor(c n) in which no subset sums to n. This Lean 4 formalization proves an explicit asymptotic formula for the maximum cardinality divided by n, with an error tending to zero as n tends to infinity. The main term depends on c and the divisibility of n. The proof covers the first assertion of Theorem 1.1 in the authors’ manuscript. It gives neither a uniform error rate in c nor an exact finite-n formula.</p><p>The Lean 4.36.0 source and pinned dependencies match <a href=\"https://github.com/dyzz/erdos-361/tree/a27274845ab5c3d995cc07c37b3219f3b29c5247\">commit a2727484</a>, which passed <a href=\"https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/49966489153\">Palomar mechanical verification</a>. The release adds citation and archive metadata only.</p>",
+  "license": "apache-2.0",
+  "upload_type": "software",
+  "access_right": "open",
+  "language": "eng"
+}
